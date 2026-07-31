@@ -270,6 +270,7 @@
             font-size: 9.5pt;
             font-weight: bold;
             cursor: pointer;
+            border: none;
         }
 
         .map-btn:hover {
@@ -344,7 +345,6 @@
             text-align: right;
         }
 
-        /* Custom Floating Clear Data button */
         .reset-container {
             text-align: center;
             margin-top: 30px;
@@ -364,7 +364,6 @@
             background-color: #c53030;
         }
 
-        /* Focus states for contenteditable */
         [contenteditable="true"]:focus {
             outline: 2px solid var(--primary);
             background-color: #fff;
@@ -392,12 +391,13 @@
 
 <div class="container">
     
+    <!-- Overall Budget Dashboard Summary -->
     <div class="summary-bar">
         <div class="summary-grid">
             <div class="summary-col" style="border-right: 1px solid var(--border-color);">
                 <div>💰 全程總預算估計</div>
-                <div class="summary-val">JPY <span id="total-budget-jpy">34,340</span></div>
-                <div class="summary-val" style="font-size: 11pt; color: var(--text-muted);">約 TWD <span id="total-budget-twd">7,555</span></div>
+                <div class="summary-val">JPY <span id="total-budget-jpy">37,860</span></div>
+                <div class="summary-val" style="font-size: 11pt; color: var(--text-muted);">約 TWD <span id="total-budget-twd">8,329</span></div>
             </div>
             <div class="summary-col">
                 <div>📉 實際記帳總花費</div>
@@ -407,6 +407,7 @@
         </div>
     </div>
 
+    <!-- Tab Navigation Buttons -->
     <div class="tabs-nav">
         <button class="tab-btn active" onclick="switchDay(1)">Day 1<br><span style="font-size:8.5pt; font-weight:normal;">9/4 (五)</span></button>
         <button class="tab-btn" onclick="switchDay(2)">Day 2<br><span style="font-size:8.5pt; font-weight:normal;">9/5 (六)</span></button>
@@ -416,19 +417,21 @@
 
     <p class="edit-notice">💡 提示：行程內容與時間皆可直接點擊進行編輯，修改後會自動儲存於此瀏覽器中。</p>
 
+    <!-- ================= DAY 1 PANEL ================= -->
     <div id="day1" class="day-panel active">
         <div class="day-header-desc">
-            <strong>本日特色：</strong>融入「唐吉訶德中洲店」與「博多蒙特利拉蘇瑞酒店」，晚上櫛田神社散步完直接採購宵夜與藥妝。
+            <strong>本日特色：</strong>抵達後先寄放行李，順遊博多麵包超人與太宰府天滿宮，晚上集中在天神商圈大採購、逛屋台與享用甘王草莓甜點及努努雞！
         </div>
 
+        <!-- Item 1 -->
         <div class="item-card" id="card-1">
             <div class="item-header">
                 <span class="item-time" contenteditable="true" onblur="saveData()">10:05 - 11:00</span>
-                <span class="item-time-title" data-original="01 福岡國際機場" data-place="ChIJ8yX_49K4RTURjC7aN03Xwsw" contenteditable="true" onblur="saveData()">01 福岡國際機場</span>
+                <span class="item-time-title" data-original="✈️ 01 福岡國際機場" data-place="ChIJ8yX_49K4RTURjC7aN03Xwsw" contenteditable="true" onblur="saveData()">✈️ 01 福岡國際機場</span>
             </div>
             <div class="item-meta">
                 <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>24小時開放</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>搭乘機場接駁巴士至國內線航廈，轉乘地下鐵機場線至「中洲川端站」 (約15分鐘, ￥260，省時最推薦)。</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>搭乘接駁巴士至國內線航廈，轉乘地下鐵機場線至「中洲川端站」 (約15分鐘, ￥260，省時快捷)。</div>
             </div>
             <div class="item-details" contenteditable="true" onblur="saveData()">抵達日本辦理入境手續、提取行李。</div>
             <div class="card-actions">
@@ -454,16 +457,17 @@
             </div>
         </div>
 
+        <!-- Item 2 -->
         <div class="item-card" id="card-2">
             <div class="item-header">
                 <span class="item-time" contenteditable="true" onblur="saveData()">11:00 - 11:30</span>
-                <span class="item-time-title" data-original="02 福岡蒙特利拉蘇瑞酒店" data-place="ChIJH7TshH-0RTURW-9I_o9Msc4" contenteditable="true" onblur="saveData()">02 福岡蒙特利拉蘇瑞酒店</span>
+                <span class="item-time-title" data-original="🏨 福岡蒙特利拉蘇瑞酒店" data-place="ChIJH7TshH-0RTURW-9I_o9Msc4" contenteditable="true" onblur="saveData()">🏨 福岡蒙特利拉蘇瑞酒店 (Hotel Monterey La Soeur Fukuoka)</span>
             </div>
             <div class="item-meta">
                 <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>24小時櫃檯</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>由中洲川端站步行約5-7分鐘抵達飯店辦理寄放手續。</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>由天神/中洲川端站步行約5-7分鐘抵達飯店辦理寄放手續。</div>
             </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">【入住/寄放】辦理 Check-in 登記並寄放行李，輕鬆開啟第一天行程。</div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">【入住/寄放】辦理 Check-in 登記並寄放行李，輕鬆開啟行程。</div>
             <div class="card-actions">
                 <div class="action-flex">
                     <div class="action-cell-left">
@@ -487,17 +491,18 @@
             </div>
         </div>
 
+        <!-- Item 3 -->
         <div class="item-card starred" id="card-3">
             <div class="item-header">
                 <span class="item-time" contenteditable="true" onblur="saveData()">11:30 - 12:30</span>
-                <span class="item-time-title" data-original="03 ★ ShinShin 博多拉麵" data-place="ChIJq6g9P3C0RTUR_m_wW7bX86o" contenteditable="true" onblur="saveData()">03 ★ ShinShin 博多拉麵 (天神本店)</span>
+                <span class="item-time-title" data-original="🍜 02 ★ShinShin 博多拉麵" data-place="ChIJq6g9P3C0RTUR_m_wW7bX86o" contenteditable="true" onblur="saveData()">🍜 02 ★ShinShin 博多拉麵 (天神本店)</span>
                 <span class="star-badge">精選行程</span>
             </div>
             <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>11:00 - 翌日03:00 (週日可能不同)</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>步行或搭乘地下鐵至天神地區。</div>
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>11:00 - 翌日03:00</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>飯店步行約5分鐘即可到達。</div>
             </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">【午餐】必吃招牌豚骨拉麵，湯頭濃郁不膩、細麵極富彈性。熱門時段需排隊。</div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">【午餐】必吃招牌豚骨拉麵，湯頭濃郁不膩、細麵極富彈性！</div>
             <div class="card-actions">
                 <div class="action-flex">
                     <div class="action-cell-left">
@@ -521,20 +526,22 @@
             </div>
         </div>
 
-        <div class="item-card" id="card-4">
+        <!-- Item 4 -->
+        <div class="item-card starred" id="card-4">
             <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">12:45 - 13:15</span>
-                <span class="item-time-title" data-original="04 博多站" data-place="ChIJ7y-g3fK4RTUR6w4DqXGId0U" contenteditable="true" onblur="saveData()">04 博多站（搭新幹線往小倉）</span>
+                <span class="item-time" contenteditable="true" onblur="saveData()">13:00 - 15:00</span>
+                <span class="item-time-title" data-original="📦 07 ★福岡麵包超人兒童博物館" data-place="ChIJK9v9LHG0RTUR70X8y0u0K0o" contenteditable="true" onblur="saveData()">📦 07 ★福岡麵包超人兒童博物館</span>
+                <span class="star-badge">精選行程</span>
             </div>
             <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>新幹線全天定期班次</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>從天神搭地下鐵到博多站。購買山陽新幹線自由席最省時（博多➔小倉約15分鐘，車資單程約 ￥2,160，速度極快極舒適）。</div>
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>10:00 - 17:00</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>搭地鐵一站至「中洲川端站」，位於 Hakata Riverain 5樓直結。</div>
             </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">於博多車站購買往返小倉的新幹線車票或使用對應的JR Pass，迅速前往北九州小倉城。</div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">購買超可愛的麵包超人現烤造型麵包與限定周邊商品，拍照打卡好去處。</div>
             <div class="card-actions">
                 <div class="action-flex">
                     <div class="action-cell-left">
-                        <span class="reserve-toggle none">現場購票</span>
+                        <span class="reserve-toggle none">門票 ￥2,200</span>
                     </div>
                     <div class="action-cell-right">
                         <button onclick="openMap(4)" class="map-btn">🗺️ 地圖導航</button>
@@ -544,30 +551,31 @@
             <div class="accounting-zone">
                 <div class="accounting-table">
                     <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥2,160 (約 NT$475)</div>
+                        <div class="accounting-cell budget-display">預算: ￥2,200 (約 NT$484)</div>
                         <div class="accounting-cell spend-input-container">
                             <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="2160" id="spend-4" oninput="calculateTotal()" value="0">
+                            <input type="number" class="spend-input" data-budget="2200" id="spend-4" oninput="calculateTotal()" value="0">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
+        <!-- Item 5 -->
         <div class="item-card" id="card-5">
             <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">13:30 - 15:30</span>
-                <span class="item-time-title" data-original="05 小倉城" data-place="ChIJuX9X6b_ZQTUR7S_g8f0XF9E" contenteditable="true" onblur="saveData()">05 小倉城</span>
+                <span class="item-time" contenteditable="true" onblur="saveData()">15:30 - 18:00</span>
+                <span class="item-time-title" data-original="太宰府天滿宮" data-place="ChIJp9XW8k_XQTURXW35x4Osh3E" contenteditable="true" onblur="saveData()">太宰府天滿宮</span>
             </div>
             <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>09:00 - 18:00</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>小倉站出站後步行約15分鐘即可穿過商店街抵達城區。</div>
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>06:30 - 19:00</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>從西鐵福岡(天神)站搭電車前往太宰府 (單程約 ￥420)。</div>
             </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">必看點：天守閣與雄偉的護城河景觀。可自費進入內部參觀歷史文物展覽。</div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">參拜學問之神，漫步表參道，品嚐名物現烤梅枝餅 (一個約 ￥150)。</div>
             <div class="card-actions">
                 <div class="action-flex">
                     <div class="action-cell-left">
-                        <span class="reserve-toggle none">門票 ￥350</span>
+                        <span class="reserve-toggle none">免門票</span>
                     </div>
                     <div class="action-cell-right">
                         <button onclick="openMap(5)" class="map-btn">🗺️ 地圖導航</button>
@@ -577,31 +585,31 @@
             <div class="accounting-zone">
                 <div class="accounting-table">
                     <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥350 (約 NT$77)</div>
+                        <div class="accounting-cell budget-display">預算: ￥1,000 (車資與點心) (約 NT$220)</div>
                         <div class="accounting-cell spend-input-container">
                             <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="350" id="spend-5" oninput="calculateTotal()" value="0">
+                            <input type="number" class="spend-input" data-budget="1000" id="spend-5" oninput="calculateTotal()" value="0">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="item-card starred" id="card-6">
+        <!-- Item 6 -->
+        <div class="item-card" id="card-6">
             <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">16:30 - 17:30</span>
-                <span class="item-time-title" data-original="06 ★ 櫛田神社" data-place="ChIJm2G8_XC0RTURjU-bU6AorZk" contenteditable="true" onblur="saveData()">06 ★ 櫛田神社 (傍晚/晚上散步)</span>
-                <span class="star-badge">精選行程</span>
+                <span class="item-time" contenteditable="true" onblur="saveData()">18:30 - 20:30</span>
+                <span class="item-time-title" data-original="Bic Camera天神店 / 唐吉訶德天神店 / GiGO天神游樂場" data-place="ChIJkUpYPnS0RTUR9BqO9o_311s" contenteditable="true" onblur="saveData()">🛍️ Bic Camera天神店 + 唐吉訶德天神店 + GiGO天神遊樂場</span>
             </div>
             <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>04:00 - 22:00</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>從小倉搭新幹線回到博多站後，轉乘地下鐵七隈線至「櫛田神社前站」直達。</div>
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>Bic 10:00-21:00 / 唐吉訶德 24小時 / GiGO 10:00-23:30</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>搭電車返回西鐵天神站，出站即為天神購物核心區。</div>
             </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">博多總鎮守，必看碩大的「博多祇園山笠」巨大裝飾山車，傍晚點燈後氣氛莊嚴平靜。</div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">集中採購日本家電、美妝藥妝，並可至 GiGO 夾娃娃或體驗遊樂場設施。</div>
             <div class="card-actions">
                 <div class="action-flex">
                     <div class="action-cell-left">
-                        <span class="reserve-toggle none">免門票</span>
+                        <span class="reserve-toggle none">免稅準備</span>
                     </div>
                     <div class="action-cell-right">
                         <button onclick="openMap(6)" class="map-btn">🗺️ 地圖導航</button>
@@ -611,30 +619,31 @@
             <div class="accounting-zone">
                 <div class="accounting-table">
                     <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥2,160 (回程新幹線) (約 NT$475)</div>
+                        <div class="accounting-cell budget-display">預算: ￥4,000 (購物開銷基底) (約 NT$880)</div>
                         <div class="accounting-cell spend-input-container">
                             <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="2160" id="spend-6" oninput="calculateTotal()" value="0">
+                            <input type="number" class="spend-input" data-budget="4000" id="spend-6" oninput="calculateTotal()" value="0">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
+        <!-- Item 7 -->
         <div class="item-card" id="card-7">
             <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">17:30 - 18:15</span>
-                <span class="item-time-title" data-original="07 川端通商店街" data-place="ChIJM-bREnG0RTURgAnmN1-1kS4" contenteditable="true" onblur="saveData()">07 川端通商店街</span>
+                <span class="item-time" contenteditable="true" onblur="saveData()">20:30 - 21:45</span>
+                <span class="item-time-title" data-original="🏮 08 天神屋台街" data-place="ChIJm2A0N3S0RTUR2r_wYm02w7U" contenteditable="true" onblur="saveData()">🏮 08 天神屋台街（晚餐）</span>
             </div>
             <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>各店家不同，多數為 10:00 - 19:00</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>緊鄰櫛田神社旁，直接步行貫穿。</div>
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>18:30 - 翌日01:00</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>位於天神渡邊通周邊，步行即可到達。</div>
             </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">歷史悠久的在地蓋頂商店街，適合散步，沿途有各式古早味點心與在地小店.</div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">【晚餐】體驗福岡地道屋台文化，品嚐明太子玉子燒、黑輪與串燒。</div>
             <div class="card-actions">
                 <div class="action-flex">
                     <div class="action-cell-left">
-                        <span class="reserve-toggle none">自由逛街</span>
+                        <span class="reserve-toggle none">現場排隊</span>
                     </div>
                     <div class="action-cell-right">
                         <button onclick="openMap(7)" class="map-btn">🗺️ 地圖導航</button>
@@ -644,31 +653,32 @@
             <div class="accounting-zone">
                 <div class="accounting-table">
                     <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥500 (點心費) (約 NT$110)</div>
+                        <div class="accounting-cell budget-display">預算: ￥2,500 (約 NT$550)</div>
                         <div class="accounting-cell spend-input-container">
                             <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="500" id="spend-7" oninput="calculateTotal()" value="0">
+                            <input type="number" class="spend-input" data-budget="2500" id="spend-7" oninput="calculateTotal()" value="0">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
+        <!-- Item 8 -->
         <div class="item-card starred" id="card-8">
             <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">18:15 - 19:45</span>
-                <span class="item-time-title" data-original="08 ★ 福岡麵包超人兒童博物館" data-place="ChIJK9v9LHG0RTUR70X8y0u0K0o" contenteditable="true" onblur="saveData()">08 ★ 福岡麵包超人兒童博物館</span>
+                <span class="item-time" contenteditable="true" onblur="saveData()">21:45 - 22:30</span>
+                <span class="item-time-title" data-original="🍰 27 ★伊都King 天神店" data-place="ChIJD2UUpnS0RTURaH_4S8K7s1I" contenteditable="true" onblur="saveData()">🍰 27 ★伊都King 天神店 ＆ 🍗 09 努努雞宵夜外帶</span>
                 <span class="star-badge">精選行程</span>
             </div>
             <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>10:00 - 17:00 (※注意：現行17點關門，請現場確認是否有夜間特別活動或提早於白天參觀。此處做外圍與商品部掃貨)</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>位於 Hakata Riverain 購物中心內，中洲川端站直結。</div>
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>伊都King 天神店 11:00-22:00</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>天神西通附近，買完外帶散步回飯店享用。</div>
             </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">必買：超可愛的麵包超人現烤角色麵包與限定周邊商品，拍照打卡聖地。</div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">【甜點＆宵夜】外帶福岡限定「甘王草莓銅鑼燒」與「努努雞冰鎮炸雞」，回到飯店搭配冷飲享用！</div>
             <div class="card-actions">
                 <div class="action-flex">
                     <div class="action-cell-left">
-                        <span class="reserve-toggle none">現場購票</span>
+                        <span class="reserve-toggle none">外帶即食</span>
                     </div>
                     <div class="action-cell-right">
                         <button onclick="openMap(8)" class="map-btn">🗺️ 地圖導航</button>
@@ -678,30 +688,38 @@
             <div class="accounting-zone">
                 <div class="accounting-table">
                     <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥2,000 (門票與購物) (約 NT$440)</div>
+                        <div class="accounting-cell budget-display">預算: ￥1,800 (約 NT$396)</div>
                         <div class="accounting-cell spend-input-container">
                             <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="2000" id="spend-8" oninput="calculateTotal()" value="0">
+                            <input type="number" class="spend-input" data-budget="1800" id="spend-8" oninput="calculateTotal()" value="0">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
 
+    <!-- ================= DAY 2 PANEL ================= -->
+    <div id="day2" class="day-panel">
+        <div class="day-header-desc">
+            <strong>本日特色：</strong>搭乘高速巴士遠赴湯布院（由布院）漫遊金鱗湖、湯之坪街道與童話村，晚餐返回天神享用一口餃子與夜間超市！
+        </div>
+
+        <!-- Item 9 -->
         <div class="item-card" id="card-9">
             <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">20:00 - 21:30</span>
-                <span class="item-time-title" data-original="09 天神屋台街" data-place="ChIJm2A0N3S0RTUR2r_wYm02w7U" contenteditable="true" onblur="saveData()">09 天神屋台街</span>
+                <span class="item-time" contenteditable="true" onblur="saveData()">07:30 - 09:40</span>
+                <span class="item-time-title" data-original="🚌 西鐵天神高速巴士總站" data-place="ChIJk_46v3G0RTURZc9g3Y0XF9E" contenteditable="true" onblur="saveData()">🚌 西鐵天神高速巴士總站 ➔ 由布院站前巴士中心</span>
             </div>
             <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>約 18:30 - 翌日01:00 (公休依各店家與天氣而定)</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>從中洲川端步行或搭乘一站地鐵至天神站。</div>
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>巴士站 06:00 - 23:00</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>搭乘「由布院號」高速巴士直達由布院 (單程約 ￥3,250，請提早預約車票)。</div>
             </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">【晚餐】體驗福岡特有的街邊屋台文化，必點明太子玉子燒、黑輪、烤串及串燒。</div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">【交通】從天神巴士總站搭乘高速巴士，一路欣賞九州美麗風光直達由布院。</div>
             <div class="card-actions">
                 <div class="action-flex">
                     <div class="action-cell-left">
-                        <span class="reserve-toggle none">現場排隊</span>
+                        <span id="status-9" class="reserve-toggle needed" onclick="toggleReservation(9)">⚠️ 高速巴士建議預約</span>
                     </div>
                     <div class="action-cell-right">
                         <button onclick="openMap(9)" class="map-btn">🗺️ 地圖導航</button>
@@ -711,30 +729,31 @@
             <div class="accounting-zone">
                 <div class="accounting-table">
                     <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥2,500 (約 NT$550)</div>
+                        <div class="accounting-cell budget-display">預算: ￥3,250 (單程車資) (約 NT$715)</div>
                         <div class="accounting-cell spend-input-container">
                             <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="2500" id="spend-9" oninput="calculateTotal()" value="0">
+                            <input type="number" class="spend-input" data-budget="3250" id="spend-9" oninput="calculateTotal()" value="0">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
+        <!-- Item 10 -->
         <div class="item-card" id="card-10">
             <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">21:45 - 23:15</span>
-                <span class="item-time-title" data-original="10 唐吉訶德 中洲店" data-place="ChIJV0Z6mHG0RTUR-rshwTfW2uI" contenteditable="true" onblur="saveData()">10 唐吉訶德 中洲店</span>
+                <span class="item-time" contenteditable="true" onblur="saveData()">09:45 - 11:30</span>
+                <span class="item-time-title" data-original="🛍️ 湯之坪街道" data-place="ChIJMSNEu9CvRjURCQmOuH67y7Y" contenteditable="true" onblur="saveData()">🛍️ 湯之坪街道 ☕ 史努比茶屋 🍡 鞠智 cucuchi</span>
             </div>
             <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>24小時營業</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>位於中洲川端站旁的 get 門大樓內，採購完回飯店極近。</div>
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>09:30 - 17:30</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>出由布院車站後直行即可通往湯之坪商店街。</div>
             </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">【回飯店前大採購】各類日本零食、免稅藥妝、泡麵、特色伴手禮。請記得準備免稅優惠券。</div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">熱鬧的日式老街漫步，造訪「SNOOPY 茶屋」與必吃「鞠智 cucuchi」現做紅豆銅鑼燒與香濃咖啡。</div>
             <div class="card-actions">
                 <div class="action-flex">
                     <div class="action-cell-left">
-                        <span class="reserve-toggle none">免預約 / 免稅</span>
+                        <span class="reserve-toggle none">老街散策</span>
                     </div>
                     <div class="action-cell-right">
                         <button onclick="openMap(10)" class="map-btn">🗺️ 地圖導航</button>
@@ -744,139 +763,34 @@
             <div class="accounting-zone">
                 <div class="accounting-table">
                     <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥3,000 (基底購物開銷) (約 NT$660)</div>
+                        <div class="accounting-cell budget-display">預算: ￥1,200 (約 NT$264)</div>
                         <div class="accounting-cell spend-input-container">
                             <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="3000" id="spend-10" oninput="calculateTotal()" value="0">
+                            <input type="number" class="spend-input" data-budget="1200" id="spend-10" oninput="calculateTotal()" value="0">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
+        <!-- Item 11 -->
         <div class="item-card" id="card-11">
             <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">23:30 - 24:00</span>
-                <span class="item-time-title" data-original="11 努努雞宵夜時光" data-place="ChIJ7y-g3fK4RTUR6w4DqXGId0U" contenteditable="true" onblur="saveData()">11 努努雞宵夜時光</span>
+                <span class="item-time" contenteditable="true" onblur="saveData()">11:30 - 12:45</span>
+                <span class="item-time-title" data-original="🏡 湯布院花卉村" data-place="ChIJWax-bn6uRjUReLLmqHrObCU" contenteditable="true" onblur="saveData()">🏡 湯布院花卉村 🏛️ 湯布院昭和館</span>
             </div>
             <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>博多車站店一般至21:00 (此處為前述行程購買好帶回飯店享用)</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>回房間後打開冰箱，直接搭配冰飲享用。</div>
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>09:30 - 17:30</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>位於湯之坪街道中後段，步行可達。</div>
             </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">【宵夜外帶回飯店吃】絕妙的「冰鎮炸雞」，越冰越香脆，香辣帶甜的獨特口感是福岡必試傳奇宵夜！</div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">參觀充滿英國科茲窩鄉村風格的歐風花卉村（Floral Village），以及懷舊復古的昭和館。</div>
             <div class="card-actions">
                 <div class="action-flex">
                     <div class="action-cell-left">
-                        <span class="reserve-toggle none">外帶即食</span>
+                        <span class="reserve-toggle none">免費/昭和館門票￥800</span>
                     </div>
                     <div class="action-cell-right">
-                        <span style="font-size: 9pt; color: var(--text-muted);">回到飯店房間</span>
-                    </div>
-                </div>
-            </div>
-            <div class="accounting-zone">
-                <div class="accounting-table">
-                    <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥1,100 (一盒) (約 NT$242)</div>
-                        <div class="accounting-cell spend-input-container">
-                            <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="1100" id="spend-11" oninput="calculateTotal()" value="0">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="day2" class="day-panel">
-        <div class="day-header-desc">
-            <strong>本日特色：</strong>將所有位於「天神商圈」的百貨、藥妝、BIC CAMERA 集中在下午。天神今泉逛完直接吃頂級燒肉。
-        </div>
-
-        <div class="item-card" id="card-12">
-            <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">08:00 - 09:30</span>
-                <span class="item-time-title" data-original="12 やまや食堂" data-place="ChIJm469_3C0RTURBeb3v_0_sX0" contenteditable="true" onblur="saveData()">12 やまや食堂 (Yamaya天神店)</span>
-            </div>
-            <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>早餐時段 08:00 - 10:00 (請提前確認各店限定早餐公告)</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>從飯店步行或搭地鐵前往天神西通附近店鋪。</div>
-            </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">【早餐】CP值爆表的明太子、高菜免費無限吃到飽！搭配熱騰騰的日式定食，給您滿滿的早晨活力。</div>
-            <div class="card-actions">
-                <div class="action-flex">
-                    <div class="action-cell-left">
-                        <span class="reserve-toggle none">現場排隊</span>
-                    </div>
-                    <div class="action-cell-right">
-                        <button onclick="openMap(12)" class="map-btn">🗺️ 地圖導航</button>
-                    </div>
-                </div>
-            </div>
-            <div class="accounting-zone">
-                <div class="accounting-table">
-                    <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥1,500 (約 NT$330)</div>
-                        <div class="accounting-cell spend-input-container">
-                            <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="1500" id="spend-12" oninput="calculateTotal()" value="0">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="item-card" id="card-13">
-            <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">10:00 - 12:00</span>
-                <span class="item-time-title" data-original="13 teamLab 森林美術館" data-place="ChIJu069K_S1RTUR9o5O0pA_pI4" contenteditable="true" onblur="saveData()">13 teamLab 森林美術館 (BOSS E・ZO)</span>
-            </div>
-            <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>平日 11:00-20:00 / 假日 10:00-20:00</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>從天神巴士中心搭乘前往「西鐵巨蛋前」的公車 (約20分鐘)，快速又省錢。</div>
-            </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">必看：沉浸式光影森林數位藝術。可以下載專屬App在場內捕捉光影虛擬動物！</div>
-            <div class="card-actions">
-                <div class="action-flex">
-                    <div class="action-cell-left">
-                        <span id="status-13" class="reserve-toggle needed" onclick="toggleReservation(13)">⚠️ 需提早官網預約</span>
-                    </div>
-                    <div class="action-cell-right">
-                        <button onclick="openMap(13)" class="map-btn">🗺️ 地圖導航</button>
-                    </div>
-                </div>
-            </div>
-            <div class="accounting-zone">
-                <div class="accounting-table">
-                    <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥2,200 (門票) (約 NT$484)</div>
-                        <div class="accounting-cell spend-input-container">
-                            <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="2200" id="spend-13" oninput="calculateTotal()" value="0">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="item-card starred" id="card-14">
-            <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">12:15 - 13:45</span>
-                <span class="item-time-title" data-original="14 ★ 福岡塔" data-place="ChIJb-X9E_W1RTURshX_W7bX86o" contenteditable="true" onblur="saveData()">14 ★ 福岡塔</span>
-                <span class="star-badge">精選行程</span>
-            </div>
-            <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>09:30 - 22:00</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>從 E・ZO 步行約12分鐘或搭乘短程公車即可抵達福岡塔下。</div>
-            </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">日本最高的海濱高塔，可登上123公尺高的展望台，360度俯瞰百道濱海岸線及福岡街景，拍照絕美。</div>
-            <div class="card-actions">
-                <div class="action-flex">
-                    <div class="action-cell-left">
-                        <span class="reserve-toggle none">現場購票 ￥800</span>
-                    </div>
-                    <div class="action-cell-right">
-                        <button onclick="openMap(14)" class="map-btn">🗺️ 地圖導航</button>
+                        <button onclick="openMap(11)" class="map-btn">🗺️ 地圖導航</button>
                     </div>
                 </div>
             </div>
@@ -886,63 +800,31 @@
                         <div class="accounting-cell budget-display">預算: ￥800 (約 NT$176)</div>
                         <div class="accounting-cell spend-input-container">
                             <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="800" id="spend-14" oninput="calculateTotal()" value="0">
+                            <input type="number" class="spend-input" data-budget="800" id="spend-11" oninput="calculateTotal()" value="0">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="item-card" id="card-15">
+        <!-- Item 12 -->
+        <div class="item-card" id="card-12">
             <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">14:15 - 15:00</span>
-                <span class="item-time-title" data-original="15 &LOCALS 大濠公園" data-place="ChIJe5LpWXS0RTURG5x2zZlMsc4" contenteditable="true" onblur="saveData()">15 &LOCALS 大濠公園</span>
-            </div>
-            <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>09:00 - 18:30 (週一可能公休)</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>從福岡塔搭乘西鐵巴士直達大濠公園站 (約15分鐘)，最划算快捷。</div>
-            </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">位於大濠公園內的日式現代木造建築咖啡廳，推薦購買特色八女茶與日式小點心，舒緩疲勞。</div>
-            <div class="card-actions">
-                <div class="action-flex">
-                    <div class="action-cell-left">
-                        <span class="reserve-toggle none">內用/外帶</span>
-                    </div>
-                    <div class="action-cell-right">
-                        <button onclick="openMap(15)" class="map-btn">🗺️ 地圖導航</button>
-                    </div>
-                </div>
-            </div>
-            <div class="accounting-zone">
-                <div class="accounting-table">
-                    <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥800 (茶點) (約 NT$176)</div>
-                        <div class="accounting-cell spend-input-container">
-                            <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="800" id="spend-15" oninput="calculateTotal()" value="0">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="item-card" id="card-16">
-            <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">15:00 - 15:45</span>
-                <span class="item-time-title" data-original="16 大濠公園 散步" data-place="ChIJu3S7WnS0RTUR2bXwW7bX86o" contenteditable="true" onblur="saveData()">16 大濠公園 散步</span>
+                <span class="item-time" contenteditable="true" onblur="saveData()">12:45 - 13:30</span>
+                <span class="item-time-title" data-original="🌊 金鱗湖" data-place="ChIJa7QFnn2uRjUR5ofN82Ctd44" contenteditable="true" onblur="saveData()">🌊 金鱗湖</span>
             </div>
             <div class="item-meta">
                 <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>24小時開放</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>圍繞湖畔慢跑道步行即可。</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>沿湯之坪街道底端步行約5分鐘即可到達。</div>
             </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">福岡市內代表性的水景公園，模仿西湖設計，廣大的人造湖極度療癒。</div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">由布院最著名的代表景點，湖水因湖底同時湧出溫泉與清水而終年溫暖，周邊山景倒映極美。</div>
             <div class="card-actions">
                 <div class="action-flex">
                     <div class="action-cell-left">
                         <span class="reserve-toggle none">免門票</span>
                     </div>
                     <div class="action-cell-right">
-                        <button onclick="openMap(16)" class="map-btn">🗺️ 地圖導航</button>
+                        <button onclick="openMap(12)" class="map-btn">🗺️ 地圖導航</button>
                     </div>
                 </div>
             </div>
@@ -952,96 +834,140 @@
                         <div class="accounting-cell budget-display">預算: ￥0 (約 NT$0)</div>
                         <div class="accounting-cell spend-input-container">
                             <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="0" id="spend-16" oninput="calculateTotal()" value="0">
+                            <input type="number" class="spend-input" data-budget="0" id="spend-12" oninput="calculateTotal()" value="0">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="item-card" id="card-17">
+        <!-- Item 13 -->
+        <div class="item-card" id="card-13">
             <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">16:00 - 19:00</span>
-                <span class="item-time-title" data-original="17 & 18 【天神激戰區全面大採購】" data-place="ChIJp6vV_nC0RTUR-i_wW7bX86o" contenteditable="true" onblur="saveData()">17 & 18 【天神激戰區全面大採購】</span>
+                <span class="item-time" contenteditable="true" onblur="saveData()">13:30 - 15:00</span>
+                <span class="item-time-title" data-original="🍱 由布釜飯「心」湯布院站前店" data-place="ChIJy4bzG9qtRjURc71lZQwySTs" contenteditable="true" onblur="saveData()">🍱 由布釜飯「心」湯布院站前店</span>
             </div>
             <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>各大百貨一般為 10:00 - 20:00，唐吉訶德24H</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>從大濠公園站搭地下鐵機場線至「天神站」出站即戰場。</div>
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>10:30 - 19:00</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>靠近由布院車站前。</div>
             </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">下午集中火力：天神地下街、Mina天神、福岡PARCO、大丸百貨、岩田屋本店(專攻專櫃精品保養品)、BIC CAMERA 天神1號館(必買日本電器與美容儀器)、唐吉訶德福岡天神本店、大國藥妝/鶴羽藥妝等比價採購。</div>
-            <div class="card-actions">
-                <div class="action-flex">
-                    <div class="action-cell-left">
-                        <span class="reserve-toggle none">準備護照免稅</span>
-                    </div>
-                    <div class="action-cell-right">
-                        <button onclick="openMap(17)" class="map-btn">🗺️ 地圖導航</button>
-                    </div>
-                </div>
-            </div>
-            <div class="accounting-zone">
-                <div class="accounting-table">
-                    <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥5,000 (基底購物金) (約 NT$1,100)</div>
-                        <div class="accounting-cell spend-input-container">
-                            <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="5000" id="spend-17" oninput="calculateTotal()" value="0">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="item-card" id="card-19">
-            <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">19:15 - 21:15</span>
-                <span class="item-time-title" data-original="19 【頂級饗宴】藥院燒肉 NIKUICHI" data-place="ChIJmY-fEnS0RTUR2r_wW7bX86o" contenteditable="true" onblur="saveData()">19 【頂級饗宴】藥院燒肉 NIKUICHI</span>
-            </div>
-            <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>16:00 - 24:00</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>天神南側步行或搭地鐵七隈線至「藥院大通站」或「藥院站」步行前往。</div>
-            </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">【重要晚餐】福岡超高評價的人氣精緻燒肉，黑毛和牛品質頂級且價格合理。大推和牛拼盤，非常適合慰勞天神大採購的雙腿！</div>
-            <div class="card-actions">
-                <div class="action-flex">
-                    <div class="action-cell-left">
-                        <span id="status-19" class="reserve-toggle needed" onclick="toggleReservation(19)">⚠️ 必須提早1個月線上預約</span>
-                    </div>
-                    <div class="action-cell-right">
-                        <button onclick="openMap(19)" class="map-btn">🗺️ 地圖導航</button>
-                    </div>
-                </div>
-            </div>
-            <div class="accounting-zone">
-                <div class="accounting-table">
-                    <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥5,000 (吃飽估計) (約 NT$1,100)</div>
-                        <div class="accounting-cell spend-input-container">
-                            <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="5000" id="spend-19" oninput="calculateTotal()" value="0">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="item-card" id="card-20">
-            <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">21:45 - 23:00</span>
-                <span class="item-time-title" data-original="20 中洲屋台「明太中毒」" data-place="ChIJM_8_mHG0RTUR-rshwTfW2uI" contenteditable="true" onblur="saveData()">20 中洲屋台「明太中毒」</span>
-            </div>
-            <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>18:00 - 翌日02:00</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>從藥院散步或搭乘地鐵回中洲川端站、前往那珂川河畔屋台區。</div>
-            </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">特色屋台，專門提供各種明太子創意料理（明太子茶泡飯、明太子玉子燒等），風味強烈。</div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">【午餐】極品美味的「豐後牛釜飯」或「鰻魚釜飯」，一鍋三吃（原味、配醬菜、加高湯做泡飯）。</div>
             <div class="card-actions">
                 <div class="action-flex">
                     <div class="action-cell-left">
                         <span class="reserve-toggle none">現場排隊</span>
                     </div>
                     <div class="action-cell-right">
-                        <button onclick="openMap(20)" class="map-btn">🗺️ 地圖導航</button>
+                        <button onclick="openMap(13)" class="map-btn">🗺️ 地圖導航</button>
+                    </div>
+                </div>
+            </div>
+            <div class="accounting-zone">
+                <div class="accounting-table">
+                    <div class="accounting-row">
+                        <div class="accounting-cell budget-display">預算: ￥2,800 (約 NT$616)</div>
+                        <div class="accounting-cell spend-input-container">
+                            <label style="font-size:9pt;">實際: ￥</label>
+                            <input type="number" class="spend-input" data-budget="2800" id="spend-13" oninput="calculateTotal()" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 14 -->
+        <div class="item-card" id="card-14">
+            <div class="item-header">
+                <span class="item-time" contenteditable="true" onblur="saveData()">15:30 - 17:40</span>
+                <span class="item-time-title" data-original="🚌 由布院站前巴士中心" data-place="ChIJy4bzG9qtRjURc71lZQwySTs" contenteditable="true" onblur="saveData()">🚌 由布院站前巴士中心 ➔ 返回天神</span>
+            </div>
+            <div class="item-meta">
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>定期班次</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>搭乘高速巴士返回西鐵天神高速巴士總站 (單程約 ￥3,250)。</div>
+            </div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">【交通】搭乘返程高速巴士回福岡天神市區。</div>
+            <div class="card-actions">
+                <div class="action-flex">
+                    <div class="action-cell-left">
+                        <span class="reserve-toggle none">持預約票搭乘</span>
+                    </div>
+                    <div class="action-cell-right">
+                        <button onclick="openMap(14)" class="map-btn">🗺️ 地圖導航</button>
+                    </div>
+                </div>
+            </div>
+            <div class="accounting-zone">
+                <div class="accounting-table">
+                    <div class="accounting-row">
+                        <div class="accounting-cell budget-display">預算: ￥3,250 (約 NT$715)</div>
+                        <div class="accounting-cell spend-input-container">
+                            <label style="font-size:9pt;">實際: ￥</label>
+                            <input type="number" class="spend-input" data-budget="3250" id="spend-14" oninput="calculateTotal()" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 15 -->
+        <div class="item-card" id="card-15">
+            <div class="item-header">
+                <span class="item-time" contenteditable="true" onblur="saveData()">18:30 - 20:30</span>
+                <span class="item-time-title" data-original="🥟 博多一口餃子 たけとら 今泉店" data-place="ChIJu3S7WnS0RTUR2bXwW7bX86o" contenteditable="true" onblur="saveData()">🥟 博多一口餃子 たけとら 今泉店 ＆ 🛍️ 天神超市巡禮</span>
+            </div>
+            <div class="item-meta">
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>餃子館 17:00 - 24:00 / 超市至 23:00</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>天神西通/今泉商圈，步行即可到達。</div>
+            </div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">【晚餐與採購】晚餐品嚐皮酥汁多的博多名物一口餃子，飯後前往 Reganet 天神或 MaxValu Express 大名店補貨日本優格、水果與零食。</div>
+            <div class="card-actions">
+                <div class="action-flex">
+                    <div class="action-cell-left">
+                        <span class="reserve-toggle none">現場排隊</span>
+                    </div>
+                    <div class="action-cell-right">
+                        <button onclick="openMap(15)" class="map-btn">🗺️ 地圖導航</button>
+                    </div>
+                </div>
+            </div>
+            <div class="accounting-zone">
+                <div class="accounting-table">
+                    <div class="accounting-row">
+                        <div class="accounting-cell budget-display">預算: ￥2,500 (約 NT$550)</div>
+                        <div class="accounting-cell spend-input-container">
+                            <label style="font-size:9pt;">實際: ￥</label>
+                            <input type="number" class="spend-input" data-budget="2500" id="spend-15" oninput="calculateTotal()" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= DAY 3 PANEL ================= -->
+    <div id="day3" class="day-panel">
+        <div class="day-header-desc">
+            <strong>本日特色：</strong>早起享用明太子吃到飽與人氣烘焙麵包，午後漫步大濠公園與博多運河城，傍晚登上福岡塔賞夜景，晚上吃烤雞皮串燒與明太子屋台！
+        </div>
+
+        <!-- Item 16 -->
+        <div class="item-card" id="card-16">
+            <div class="item-header">
+                <span class="item-time" contenteditable="true" onblur="saveData()">08:00 - 09:30</span>
+                <span class="item-time-title" data-original="🍱 10 やまや食堂" data-place="ChIJm469_3C0RTURBeb3v_0_sX0" contenteditable="true" onblur="saveData()">🍱 10 やまや食堂 (Yamaya天神店)</span>
+            </div>
+            <div class="item-meta">
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>早餐時段 08:00 - 10:00</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>步行前往天神西通附近店鋪。</div>
+            </div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">【早餐】CP值爆表的明太子、高菜免費無限吃到飽日式定食！</div>
+            <div class="card-actions">
+                <div class="action-flex">
+                    <div class="action-cell-left">
+                        <span class="reserve-toggle none">現場排隊</span>
+                    </div>
+                    <div class="action-cell-right">
+                        <button onclick="openMap(16)" class="map-btn">🗺️ 地圖導航</button>
                     </div>
                 </div>
             </div>
@@ -1051,34 +977,166 @@
                         <div class="accounting-cell budget-display">預算: ￥1,500 (約 NT$330)</div>
                         <div class="accounting-cell spend-input-container">
                             <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="1500" id="spend-20" oninput="calculateTotal()" value="0">
+                            <input type="number" class="spend-input" data-budget="1500" id="spend-16" oninput="calculateTotal()" value="0">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <div id="day3" class="day-panel">
-        <div class="day-header-desc">
-            <strong>本日特色：</strong>白天遠郊走完經典太宰府與柳川水鄉，傍晚回到博多市區，融入博多站周邊的終極購物點與備用高規格晚餐。
-        </div>
-
-        <div class="item-card starred" id="card-21">
+        <!-- Item 17 -->
+        <div class="item-card" id="card-17">
             <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">08:30 - 11:30</span>
-                <span class="item-time-title" data-original="21 & 22 & 23 太宰府天滿宮核心漫遊" data-place="ChIJ86_wW7bX86oRul_F_wW7bX8" contenteditable="true" onblur="saveData()">21 & 22 & 23 太宰府天滿宮核心漫遊</span>
-                <span class="star-badge">精選行程</span>
+                <span class="item-time" contenteditable="true" onblur="saveData()">09:30 - 11:00</span>
+                <span class="item-time-title" data-original="🥐 Dacomecca" data-place="ChIJ4_Q4wR6RQTURLNTuF7CUUyo" contenteditable="true" onblur="saveData()">🥐 Dacomecca ＆ Pain Stock (人氣麵包店巡禮)</span>
             </div>
             <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>天滿宮 06:30 - 19:00，星巴克與梅枝餅約 09:00 陸續營業</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>【重要省錢建議】於西鐵福岡(天神)站購買「太宰府柳川觀光套票」(約 ￥3,340，含雙向西鐵電車與柳川乘船券，超划算！)。搭乘西鐵天神大牟田線至西鐵二日市站轉太宰府線。</div>
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>Dacomecca 07:00 - 19:00</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>搭地鐵至博多站（Dacomecca）或天神/中洲川端周邊。</div>
             </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">主要看點：參拜學問之神菅原道真。必訪由大師隈研吾設計的「星巴克太宰府天滿宮表參道店」，並品嚐表參道名物「梅枝餅 かさの家」(現烤外酥內軟紅豆餡，一個約 ￥150)。</div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">造訪福岡視覺與美味兼具的超狂烘焙麵包店，購買招牌明太子法國麵包與特色糕點。</div>
             <div class="card-actions">
                 <div class="action-flex">
                     <div class="action-cell-left">
-                        <span class="reserve-toggle none">套票超值</span>
+                        <span class="reserve-toggle none">現場排隊</span>
+                    </div>
+                    <div class="action-cell-right">
+                        <button onclick="openMap(17)" class="map-btn">🗺️ 地圖導航</button>
+                    </div>
+                </div>
+            </div>
+            <div class="accounting-zone">
+                <div class="accounting-table">
+                    <div class="accounting-row">
+                        <div class="accounting-cell budget-display">預算: ￥1,500 (約 NT$330)</div>
+                        <div class="accounting-cell spend-input-container">
+                            <label style="font-size:9pt;">實際: ￥</label>
+                            <input type="number" class="spend-input" data-budget="1500" id="spend-17" oninput="calculateTotal()" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 18 -->
+        <div class="item-card" id="card-18">
+            <div class="item-header">
+                <span class="item-time" contenteditable="true" onblur="saveData()">11:15 - 13:00</span>
+                <span class="item-time-title" data-original="🌳 14 大濠公園 散步" data-place="ChIJu3S7WnS0RTUR2bXwW7bX86o" contenteditable="true" onblur="saveData()">🌳 14 大濠公園 散步 ☕ 13 &LOCALS 大濠公園</span>
+            </div>
+            <div class="item-meta">
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>&LOCALS 09:00 - 18:30</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>搭地鐵機場線至「大濠公園站」下車即達。</div>
+            </div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">繞著優美的人造湖慢步，並在木造建築「&LOCALS」喝一杯八女茶舒緩心靈。</div>
+            <div class="card-actions">
+                <div class="action-flex">
+                    <div class="action-cell-left">
+                        <span class="reserve-toggle none">自由參觀</span>
+                    </div>
+                    <div class="action-cell-right">
+                        <button onclick="openMap(18)" class="map-btn">🗺️ 地圖導航</button>
+                    </div>
+                </div>
+            </div>
+            <div class="accounting-zone">
+                <div class="accounting-table">
+                    <div class="accounting-row">
+                        <div class="accounting-cell budget-display">預算: ￥800 (茶點) (約 NT$176)</div>
+                        <div class="accounting-cell spend-input-container">
+                            <label style="font-size:9pt;">實際: ￥</label>
+                            <input type="number" class="spend-input" data-budget="800" id="spend-18" oninput="calculateTotal()" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 19 -->
+        <div class="item-card" id="card-19">
+            <div class="item-header">
+                <span class="item-time" contenteditable="true" onblur="saveData()">13:30 - 15:30</span>
+                <span class="item-time-title" data-original="🍣 葫蘆壽司" data-place="ChIJp8rFoo-RQTURXgrlDgjG8ho" contenteditable="true" onblur="saveData()">🛍️ 15 天神地下街 + Mina天神 🍣 葫蘆壽司（午餐）</span>
+            </div>
+            <div class="item-meta">
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>葫蘆壽司 11:30 - 14:30 / 17:00 - 20:30</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>搭地鐵返回天神站。</div>
+            </div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">【午餐＆逛街】天神地下街逛街，午餐享用天神排隊名店「葫蘆壽司」超新鮮平價握壽司。</div>
+            <div class="card-actions">
+                <div class="action-flex">
+                    <div class="action-cell-left">
+                        <span class="reserve-toggle none">現場排隊</span>
+                    </div>
+                    <div class="action-cell-right">
+                        <button onclick="openMap(19)" class="map-btn">🗺️ 地圖導航</button>
+                    </div>
+                </div>
+            </div>
+            <div class="accounting-zone">
+                <div class="accounting-table">
+                    <div class="accounting-row">
+                        <div class="accounting-cell budget-display">預算: ￥2,500 (約 NT$550)</div>
+                        <div class="accounting-cell spend-input-container">
+                            <label style="font-size:9pt;">實際: ￥</label>
+                            <input type="number" class="spend-input" data-budget="2500" id="spend-19" oninput="calculateTotal()" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 20 -->
+        <div class="item-card starred" id="card-20">
+            <div class="item-header">
+                <span class="item-time" contenteditable="true" onblur="saveData()">16:00 - 18:30</span>
+                <span class="item-time-title" data-original="🛒 17 ★博多運河城 Canal City" data-place="ChIJ8yK_49K4RTURw64DqXGId0U" contenteditable="true" onblur="saveData()">🛒 17 ★博多運河城 Canal City 🛍️ 18 ★Ainzu & Torupe 🛍️ 29 博多 AMU Plaza</span>
+                <span class="star-badge">精選行程</span>
+            </div>
+            <div class="item-meta">
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>10:00 - 21:00</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>搭地鐵七隈線至「櫛田神社前站」步行3分鐘直達運河城。</div>
+            </div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">觀賞音樂噴水池秀，並在 Ainzu & Torupe 美妝旗艦店與 AMU Plaza 購買限定伴手禮。</div>
+            <div class="card-actions">
+                <div class="action-flex">
+                    <div class="action-cell-left">
+                        <span class="reserve-toggle none">自由購物</span>
+                    </div>
+                    <div class="action-cell-right">
+                        <button onclick="openMap(20)" class="map-btn">🗺️ 地圖導航</button>
+                    </div>
+                </div>
+            </div>
+            <div class="accounting-zone">
+                <div class="accounting-table">
+                    <div class="accounting-row">
+                        <div class="accounting-cell budget-display">預算: ￥3,000 (購物開銷基底) (約 NT$660)</div>
+                        <div class="accounting-cell spend-input-container">
+                            <label style="font-size:9pt;">實際: ￥</label>
+                            <input type="number" class="spend-input" data-budget="3000" id="spend-20" oninput="calculateTotal()" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 21 -->
+        <div class="item-card starred" id="card-21">
+            <div class="item-header">
+                <span class="item-time" contenteditable="true" onblur="saveData()">19:00 - 20:30</span>
+                <span class="item-time-title" data-original="🗼 12 ★福岡塔" data-place="ChIJb-X9E_W1RTURshX_W7bX86o" contenteditable="true" onblur="saveData()">🗼 12 ★福岡塔</span>
+                <span class="star-badge">精選行程</span>
+            </div>
+            <div class="item-meta">
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>09:30 - 22:00</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>從博多站搭西鐵巴士至「福岡塔」下車 (約25分鐘)。</div>
+            </div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">登上123公尺高的展望台，欣賞百道濱與福岡繁華璀璨夜景！</div>
+            <div class="card-actions">
+                <div class="action-flex">
+                    <div class="action-cell-left">
+                        <span class="reserve-toggle none">門票 ￥800</span>
                     </div>
                     <div class="action-cell-right">
                         <button onclick="openMap(21)" class="map-btn">🗺️ 地圖導航</button>
@@ -1088,101 +1146,34 @@
             <div class="accounting-zone">
                 <div class="accounting-table">
                     <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥3,500 (套票及表參道小吃) (約 NT$770)</div>
+                        <div class="accounting-cell budget-display">預算: ￥800 (約 NT$176)</div>
                         <div class="accounting-cell spend-input-container">
                             <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="3500" id="spend-21" oninput="calculateTotal()" value="0">
+                            <input type="number" class="spend-input" data-budget="800" id="spend-21" oninput="calculateTotal()" value="0">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="item-card" id="card-26">
+        <!-- Item 22 -->
+        <div class="item-card" id="card-22">
             <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">12:30 - 15:30</span>
-                <span class="item-time-title" data-original="26 柳川遊船與經典鰻魚飯" data-place="ChIJu3S7WnS0RTUR2bXwW7bX86o" contenteditable="true" onblur="saveData()">26 柳川遊船與經典鰻魚飯</span>
+                <span class="item-time" contenteditable="true" onblur="saveData()">21:00 - 23:00</span>
+                <span class="item-time-title" data-original="博多かわ屋" data-place="ChIJazqJ7GyRQTUR42CWychHSnI" contenteditable="true" onblur="saveData()">博多かわ屋 (串燒) 🏮 20 中洲屋台「明太中毒」</span>
             </div>
             <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>乘船一般營運至 16:00</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>從西鐵太宰府站搭電車回二日市站，轉乘西鐵大牟田線急行/特急列車前往「西鐵柳川站」。出站即可搭乘接駁車至乘船場。</div>
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>かわ屋 17:00 - 24:00 / 明太中毒 18:00 - 02:00</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>搭巴士返回博多/中洲河畔屋台區。</div>
             </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">體驗順護城河順流而下的傳統搖櫓船(約60-70分鐘)，沿途聽船夫吟唱。下船後步行前往名店「吉塚うなぎ屋」(或柳川當地的若松屋、元祖本吉屋) 享用極品蒸籠鰻魚飯！</div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">【晚餐＆宵夜】品嚐福岡獨特的捲曲烤雞皮串燒「かわ屋」，隨後至中洲河畔續攤體驗明太子創意料理！</div>
             <div class="card-actions">
                 <div class="action-flex">
                     <div class="action-cell-left">
-                        <span class="reserve-toggle none">持套票搭船</span>
+                        <span class="reserve-toggle none">現場排隊</span>
                     </div>
                     <div class="action-cell-right">
-                        <button onclick="openMap(26)" class="map-btn">🗺️ 地圖導航</button>
-                    </div>
-                </div>
-            </div>
-            <div class="accounting-zone">
-                <div class="accounting-table">
-                    <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥3,800 (鰻魚定食費) (約 NT$836)</div>
-                        <div class="accounting-cell spend-input-container">
-                            <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="3800" id="spend-26" oninput="calculateTotal()" value="0">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="item-card starred" id="card-29">
-            <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">16:30 - 19:30</span>
-                <span class="item-time-title" data-original="29 & 30 ★ 博多運河城 Canal City" data-place="ChIJ8yK_49K4RTURw64DqXGId0U" contenteditable="true" onblur="saveData()">29 & 30 ★ 博多運河城 Canal City</span>
-                <span class="star-badge">精選行程</span>
-            </div>
-            <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>購物商場 10:00 - 21:00，餐廳至23:00</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>從西鐵柳川站搭特急回到西鐵天神站，再轉乘地下鐵或巴士直達博多運河城。</div>
-            </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">必看點：每半小時一次、結合音樂與光影的壯觀水舞噴水池秀。場內亦有大型美妝旗艦店「Ainzu & Torupe 博多運河城店」可供一站式美妝大採購。</div>
-            <div class="card-actions">
-                <div class="action-flex">
-                    <div class="action-cell-left">
-                        <span class="reserve-toggle none">免門票</span>
-                    </div>
-                    <div class="action-cell-right">
-                        <button onclick="openMap(29)" class="map-btn">🗺️ 地圖導航</button>
-                    </div>
-                </div>
-            </div>
-            <div class="accounting-zone">
-                <div class="accounting-table">
-                    <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥1,500 (美妝購物開支) (約 NT$330)</div>
-                        <div class="accounting-cell spend-input-container">
-                            <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="1500" id="spend-29" oninput="calculateTotal()" value="0">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="item-card starred" id="card-31">
-            <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">19:45 - 21:30</span>
-                <span class="item-time-title" data-original="31 ★ 牛腸鍋前田屋" data-place="ChIJ_0R6mHG0RTURb3bX86oRul_" contenteditable="true" onblur="saveData()">31 ★ 牛腸鍋前田屋 (總店/博多站前分店)</span>
-                <span class="star-badge">精選行程</span>
-            </div>
-            <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>11:00 - 15:00 / 17:00 - 24:00</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>運河城周邊有多家分店，亦可步行或搭地鐵一站至博多站前分店。</div>
-            </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">【在地正宗晚餐】福岡經典鄉土料理「牛腸鍋(もつ鍋)」，前田屋湯頭鮮美，牛腸肥美帶嚼勁，最後加入強棒麵收尾簡集完美！(若想吃清淡高雅的，備案「水炊鍋專門 橙」也是極品極力推薦)。</div>
-            <div class="card-actions">
-                <div class="action-flex">
-                    <div class="action-cell-left">
-                        <span id="status-31" class="reserve-toggle needed" onclick="toggleReservation(31)">⚠️ 建議提早線上預約</span>
-                    </div>
-                    <div class="action-cell-right">
-                        <button onclick="openMap(31)" class="map-btn">🗺️ 地圖導航</button>
+                        <button onclick="openMap(22)" class="map-btn">🗺️ 地圖導航</button>
                     </div>
                 </div>
             </div>
@@ -1192,41 +1183,7 @@
                         <div class="accounting-cell budget-display">預算: ￥3,500 (約 NT$770)</div>
                         <div class="accounting-cell spend-input-container">
                             <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="3500" id="spend-31" oninput="calculateTotal()" value="0">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="item-card starred" id="card-32">
-            <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">22:00 - 23:00</span>
-                <span class="item-time-title" data-original="32 ★ 麵屋兼虎 博多DEITOS店" data-place="ChIJT-6g3fK4RTURjC7aN03Xwsw" contenteditable="true" onblur="saveData()">32 ★ 麵屋兼虎 博多DEITOS店</span>
-                <span class="star-badge">精選行程</span>
-            </div>
-            <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>10:30 - 23:00 (最後點餐22:30)</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>位於博多車站DEITOS大樓2樓的拉麵街道內。</div>
-            </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">【終極沾麵宵夜】以超濃郁、極具震撼力的濃厚魚介豚骨湯頭聞名。愛吃辣者必點招牌「極辛沾麵」，上方的特製激辣粉讓人大呼過癮。</div>
-            <div class="card-actions">
-                <div class="action-flex">
-                    <div class="action-cell-left">
-                        <span class="reserve-toggle none">機器自助購票</span>
-                    </div>
-                    <div class="action-cell-right">
-                        <button onclick="openMap(32)" class="map-btn">🗺️ 地圖導航</button>
-                    </div>
-                </div>
-            </div>
-            <div class="accounting-zone">
-                <div class="accounting-table">
-                    <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥1,300 (約 NT$286)</div>
-                        <div class="accounting-cell spend-input-container">
-                            <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="1300" id="spend-32" oninput="calculateTotal()" value="0">
+                            <input type="number" class="spend-input" data-budget="3500" id="spend-22" oninput="calculateTotal()" value="0">
                         </div>
                     </div>
                 </div>
@@ -1234,138 +1191,144 @@
         </div>
     </div>
 
+    <!-- ================= DAY 4 PANEL ================= -->
     <div id="day4" class="day-panel">
         <div class="day-header-desc">
-            <strong>本日特色：</strong>退房後專攻文青商圈與車站伴手禮，融入「永旺大賣場」與「唐吉訶德博多站南店」，最後滿載而歸。
+            <strong>本日特色：</strong>享用排隊生甜甜圈早午餐，走訪櫛田神社與川端通，博多車站排隊現烤可頌與伴手禮最終掃貨，搭機返台。
         </div>
 
-        <div class="item-card" id="card-33">
+        <!-- Item 23 -->
+        <div class="item-card starred" id="card-23">
             <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">08:00 - 09:30</span>
-                <span class="item-time-title" data-original="33 【早晨大補貨】Aeon Shoppers" data-place="ChIJW_Z6mHG0RTURBeb3v_0_sX0" contenteditable="true" onblur="saveData()">33 【早晨大補貨】Aeon Shoppers Fukuoka</span>
-            </div>
-            <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>08:00 - 22:00 (部分樓層不同)</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>位於天神北側，從飯店出發散步或搭一站地鐵即可到達。</div>
-            </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">大賣場價格極度親民！適合一早衝進去掃貨日本在地零食、各式袋裝泡麵、日用品及當地新鮮水果。</div>
-            <div class="card-actions">
-                <div class="action-flex">
-                    <div class="action-cell-left">
-                        <span class="reserve-toggle none">有免稅服務</span>
-                    </div>
-                    <div class="action-cell-right">
-                        <button onclick="openMap(33)" class="map-btn">🗺️ 地圖導航</button>
-                    </div>
-                </div>
-            </div>
-            <div class="accounting-zone">
-                <div class="accounting-table">
-                    <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥2,000 (量販採購開銷) (約 NT$440)</div>
-                        <div class="accounting-cell spend-input-container">
-                            <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="2000" id="spend-33" oninput="calculateTotal()" value="0">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="item-card starred" id="card-34">
-            <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">10:00 - 12:00</span>
-                <span class="item-time-title" data-original="34 & 35 & 36 dacō 福岡今泉店" data-place="ChIJu3S7WnS0RTUR2bXwW7bX86o" contenteditable="true" onblur="saveData()">34 & 35 & 36 dacō 福岡今泉店 ＆ 文青商圈散策</span>
+                <span class="item-time" contenteditable="true" onblur="saveData()">09:30 - 11:00</span>
+                <span class="item-time-title" data-original="🥐 31 ★dacō 福岡今泉店" data-place="ChIJu3S7WnS0RTUR2bXwW7bX86o" contenteditable="true" onblur="saveData()">🥐 31 ★dacō 福岡今泉店</span>
                 <span class="star-badge">精選行程</span>
             </div>
             <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>dacō 約 10:00 - 19:00，伊都King 11:00 開始</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>從天神往南步行至藥院・今泉商圈，一路上有許多質感服飾小店。</div>
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>10:00 - 19:00</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>今泉商圈，從天神步行約8分鐘可達。</div>
             </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">必吃早午餐：超人氣排隊生甜甜圈麵包「dacō」，口感蓬鬆濕潤。隨後在今泉巷弄散步，沿途可至「伊都King 天神店」外帶福岡限定、香甜濃郁的「甘王草莓」銅鑼燒或甜點。</div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">【早午餐】超人氣排隊生甜甜圈麵包店，口感蓬鬆濕潤，口味多樣美味。</div>
             <div class="card-actions">
                 <div class="action-flex">
                     <div class="action-cell-left">
                         <span class="reserve-toggle none">現場排隊</span>
                     </div>
                     <div class="action-cell-right">
-                        <button onclick="openMap(34)" class="map-btn">🗺️ 地圖導航</button>
+                        <button onclick="openMap(23)" class="map-btn">🗺️ 地圖導航</button>
                     </div>
                 </div>
             </div>
             <div class="accounting-zone">
                 <div class="accounting-table">
                     <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥1,800 (麵包與草莓甜點) (約 NT$396)</div>
+                        <div class="accounting-cell budget-display">預算: ￥1,200 (約 NT$264)</div>
                         <div class="accounting-cell spend-input-container">
                             <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="1800" id="spend-34" oninput="calculateTotal()" value="0">
+                            <input type="number" class="spend-input" data-budget="1200" id="spend-23" oninput="calculateTotal()" value="0">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="item-card" id="card-37">
+        <!-- Item 24 -->
+        <div class="item-card starred" id="card-24">
             <div class="item-header">
-                <span class="item-time" contenteditable="true" onblur="saveData()">12:30 - 14:15</span>
-                <span class="item-time-title" data-original="37 & 38 & 39 博多車站終極掃貨" data-place="ChIJ7y-g3fK4RTUR6w4DqXGId0U" contenteditable="true" onblur="saveData()">37 & 38 & 39 博多車站終極掃貨 ＆ 可頌排隊</span>
+                <span class="item-time" contenteditable="true" onblur="saveData()">11:15 - 12:30</span>
+                <span class="item-time-title" data-original="⛩️ 05 ★櫛田神社" data-place="ChIJm2G8_XC0RTURjU-bU6AorZk" contenteditable="true" onblur="saveData()">⛩️ 05 ★櫛田神社 ＆ 🛍️ 06 川端通商店街</span>
+                <span class="star-badge">精選行程</span>
             </div>
             <div class="item-meta">
-                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>百貨商場 10:00 - 20:00，可頌店 07:00 - 23:00</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>搭乘地下鐵迅速返回博多車站。若有體力可搭短程公車前往「唐吉訶德 博多站南店」完成最後補貨。</div>
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>神社 04:00-22:00 / 商店街 10:00-19:00</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>搭地鐵七隈線至「櫛田神社前站」。</div>
             </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">博多車站大廳必排排隊名店「il FORNO del Mignon」，現烤迷你小可頌秤重販售，香氣四溢、外皮極酥！接著在 AMU Plaza 伴手禮街與博多阪急百貨將明太子餅乾、明太子仙貝等伴手禮一次買齊。</div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">白天的櫛田神社參拜，觀賞巨大的博多祇園山笠飾山，隨後穿過川端通商店街感受在地民情。</div>
             <div class="card-actions">
                 <div class="action-flex">
                     <div class="action-cell-left">
-                        <span class="reserve-toggle none">現場排隊</span>
+                        <span class="reserve-toggle none">免門票</span>
                     </div>
                     <div class="action-cell-right">
-                        <button onclick="openMap(37)" class="map-btn">🗺️ 地圖導航</button>
+                        <button onclick="openMap(24)" class="map-btn">🗺️ 地圖導航</button>
                     </div>
                 </div>
             </div>
             <div class="accounting-zone">
                 <div class="accounting-table">
                     <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥2,000 (可頌與基礎伴手禮) (約 NT$440)</div>
+                        <div class="accounting-cell budget-display">預算: ￥500 (約 NT$110)</div>
                         <div class="accounting-cell spend-input-container">
                             <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="2000" id="spend-37" oninput="calculateTotal()" value="0">
+                            <input type="number" class="spend-input" data-budget="500" id="spend-24" oninput="calculateTotal()" value="0">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="item-card" id="card-40">
+        <!-- Item 25 -->
+        <div class="item-card" id="card-25">
+            <div class="item-header">
+                <span class="item-time" contenteditable="true" onblur="saveData()">12:45 - 14:15</span>
+                <span class="item-time-title" data-original="🛍️ 34 博多車站最後掃貨" data-place="ChIJJZ8gdsiRQTURdZQMYds1RHQ" contenteditable="true" onblur="saveData()">🛍️ 34 博多車站最後掃貨 🥐 33 il FORNO del Mignon</span>
+            </div>
+            <div class="item-meta">
+                <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>il FORNO del Mignon 07:00 - 23:00 / 百貨 10:00-20:00</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>搭地鐵至「博多站」。</div>
+            </div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">排隊買大廳超香的「il FORNO del Mignon」現烤迷你小可頌，並在 AMU Plaza 與博多阪急完成最後伴手禮採購。</div>
+            <div class="card-actions">
+                <div class="action-flex">
+                    <div class="action-cell-left">
+                        <span class="reserve-toggle none">現場排隊</span>
+                    </div>
+                    <div class="action-cell-right">
+                        <button onclick="openMap(25)" class="map-btn">🗺️ 地圖導航</button>
+                    </div>
+                </div>
+            </div>
+            <div class="accounting-zone">
+                <div class="accounting-table">
+                    <div class="accounting-row">
+                        <div class="accounting-cell budget-display">預算: ￥2,000 (約 NT$440)</div>
+                        <div class="accounting-cell spend-input-container">
+                            <label style="font-size:9pt;">實際: ￥</label>
+                            <input type="number" class="spend-input" data-budget="2000" id="spend-25" oninput="calculateTotal()" value="0">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 26 -->
+        <div class="item-card" id="card-26">
             <div class="item-header">
                 <span class="item-time" contenteditable="true" onblur="saveData()">14:30 - 16:20</span>
-                <span class="item-time-title" data-original="40 福岡機場國際線" data-place="ChIJ8yX_49K4RTURjC7aN03Xwsw" contenteditable="true" onblur="saveData()">40 福岡機場國際線免稅店</span>
+                <span class="item-time-title" data-original="✈️ 35 福岡機場國際線免稅店" data-place="ChIJ8yX_49K4RTURjC7aN03Xwsw" contenteditable="true" onblur="saveData()">✈️ 35 福岡機場國際線免稅店</span>
             </div>
             <div class="item-meta">
                 <div class="meta-row"><span class="meta-label">⏰ 營業時間：</span>配合航班時間營運</div>
-                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>從博多站搭乘直達國際線航廈的「機場急行巴士」(約20分鐘，￥270，免轉乘最方便！)，隨即辦理登機。</div>
+                <div class="meta-row"><span class="meta-label">🚌 交通規劃：</span>博多站搭直達國際線航廈機場急行巴士 (約20分鐘，￥270)。</div>
             </div>
-            <div class="item-details" contenteditable="true" onblur="saveData()">入關後在出境免稅店做最後一輪巡禮，買 Royce 生巧克力、白色戀人、東京香蕉等全國性知名伴手禮，隨後於 16:20 搭機返台。</div>
+            <div class="item-details" contenteditable="true" onblur="saveData()">辦理登機，出境免稅店最後採購 Royce 生巧克力、白色戀人等，16:20 搭機返台。</div>
             <div class="card-actions">
                 <div class="action-flex">
                     <div class="action-cell-left">
                         <span class="reserve-toggle none">出境免稅</span>
                     </div>
                     <div class="action-cell-right">
-                        <button onclick="openMap(40)" class="map-btn">🗺️ 地圖導航</button>
+                        <button onclick="openMap(26)" class="map-btn">🗺️ 地圖導航</button>
                     </div>
                 </div>
             </div>
             <div class="accounting-zone">
                 <div class="accounting-table">
                     <div class="accounting-row">
-                        <div class="accounting-cell budget-display">預算: ￥1,270 (車資與最後點心) (約 NT$280)</div>
+                        <div class="accounting-cell budget-display">預算: ￥1,270 (車資與最後購物) (約 NT$280)</div>
                         <div class="accounting-cell spend-input-container">
                             <label style="font-size:9pt;">實際: ￥</label>
-                            <input type="number" class="spend-input" data-budget="1270" id="spend-40" oninput="calculateTotal()" value="0">
+                            <input type="number" class="spend-input" data-budget="1270" id="spend-26" oninput="calculateTotal()" value="0">
                         </div>
                     </div>
                 </div>
@@ -1373,6 +1336,7 @@
         </div>
     </div>
 
+    <!-- Clear local data storage button -->
     <div class="reset-container">
         <button class="reset-btn" onclick="clearSavedData()">🔄 重設並恢復預設行程</button>
     </div>
@@ -1382,20 +1346,20 @@
 <script>
     const EX_RATE = 0.22;
 
-    // 升級版地圖導航函式：點擊直接開啟 Google Place 的釘選資訊頁面
     function openMap(cardId) {
-        const titleEl = document.querySelector(`#card-${cardId} .item-card-title, #card-${cardId} .item-time-title`);
+        const card = document.getElementById(`card-${cardId}`);
+        if (!card) return;
+
+        const titleEl = card.querySelector('.item-time-title');
         if (!titleEl) return;
 
         const currentText = titleEl.innerText.trim();
         const originalText = titleEl.getAttribute('data-original');
         const placeId = titleEl.getAttribute('data-place');
 
-        // 智慧型判定：如果使用者沒有修改文字，就用最精準的 Place ID 官方直連
         if (currentText === originalText && placeId) {
             window.open(`https://www.google.com/maps/search/?api=1&query=Google&query_place_id=${placeId}`, '_blank');
         } else {
-            // 如果使用者手動修改了文字，按鈕會自動抓取你改好的新景點名稱去地圖搜尋
             window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(currentText)}`, '_blank');
         }
     }
@@ -1425,9 +1389,7 @@
         } else {
             el.classList.remove('booked');
             el.classList.add('needed');
-            if (id === 13) el.innerText = '⚠️ 需提早官網預約';
-            if (id === 19) el.innerText = '⚠️ 必須提早1個月線上預約';
-            if (id === 31) el.innerText = '⚠️ 建議提早線上預約';
+            if (id === 9) el.innerText = '⚠️ 高速巴士建議預約';
         }
         saveData();
     }
@@ -1464,7 +1426,7 @@
             dataToSave.spends[input.id] = input.value;
         });
 
-        const resIds = [13, 19, 31];
+        const resIds = [9];
         resIds.forEach(id => {
             const el = document.getElementById('status-' + id);
             if (el) {
@@ -1475,11 +1437,11 @@
             }
         });
 
-        localStorage.setItem('fukuoka_planner_v2', JSON.stringify(dataToSave));
+        localStorage.setItem('fukuoka_planner_v3', JSON.stringify(dataToSave));
     }
 
     function loadData() {
-        const saved = localStorage.getItem('fukuoka_planner_v2');
+        const saved = localStorage.getItem('fukuoka_planner_v3');
         if (!saved) {
             calculateTotal();
             return;
@@ -1502,7 +1464,7 @@
                 }
             });
 
-            const resIds = [13, 19, 31];
+            const resIds = [9];
             resIds.forEach(id => {
                 const el = document.getElementById('status-' + id);
                 if (el && parsed.reservations && parsed.reservations[id]) {
@@ -1526,7 +1488,7 @@
 
     function clearSavedData() {
         if (confirm("確定要重設所有修改過的時間、內容及記帳欄位嗎？這將無法復原。")) {
-            localStorage.removeItem('fukuoka_planner_v2');
+            localStorage.removeItem('fukuoka_planner_v3');
             window.location.reload();
         }
     }
